@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANGUARD FORWARD CERTAINTY — Special Forces Two-App Command Suite</title>
+  <style>
+    :root {
+      --bg-obsidian: #06090e;
+      --bg-panel: #0c121a;
+      --bg-card: #101722;
+      --bg-card-hover: #151f2e;
+      --olive-dark: #1d261a;
+      --olive-mid: #3a4a33;
+      --olive-glow: rgba(101, 130, 86, 0.25);
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.22);
+      --crimson: #ef4444;
+      --crimson-glow: rgba(239, 68, 68, 0.24);
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+      --border-subtle: rgba(212, 175, 55, 0.24);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(58, 74, 51, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(212, 175, 55, 0.12) 0%, transparent 48%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 16px 28px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* ========================================================================
+       COMMAND HEADER BANNER
+       ======================================================================== */
+    .command-header {
+      background: linear-gradient(135deg, #0c121a 0%, #151e18 50%, #141118 100%);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.08);
+      text-align: center;
+      position: relative;
+    }
+
+    .header-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .main-title {
+      font-size: clamp(1.35rem, 3.2vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.18;
+      background: linear-gradient(90deg, #ffffff 0%, #f5d061 52%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .main-sub {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* ========================================================================
+       TWO-DEVICE SHOWCASE GRID
+       ======================================================================== */
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 880px) {
+      .devices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .launch-card {
+      background: linear-gradient(180deg, var(--bg-card) 0%, #090e16 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.28);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .launch-card:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(180deg, var(--bg-card-hover) 0%, #0c131d 100%);
+    }
+
+    .launch-card.app-one:hover {
+      border-color: var(--emerald);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8), 0 0 28px var(--emerald-glow);
+    }
+
+    .launch-card.app-two:hover {
+      border-color: var(--gold-bright);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8), 0 0 28px var(--gold-glow);
+    }
+
+    .card-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .app-num-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-transform: uppercase;
+    }
+
+    .tag-app1 {
+      background: var(--emerald-glow);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+
+    .tag-app2 {
+      background: var(--crimson-glow);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+    }
+
+    .live-link-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Inline SVG Rugged Tactical Device Graphic Wrapper */
+    .device-visual-stage {
+      width: 100%;
+      background: radial-gradient(circle at center, rgba(58, 74, 51, 0.25) 0%, rgba(6, 9, 14, 0.92) 78%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 10px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .device-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.85));
+      transition: transform 0.22s ease;
+    }
+
+    .launch-card:hover .device-svg {
+      transform: scale(1.025);
+    }
+
+    .card-app-title {
+      font-size: 1.16rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .card-app-role {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .role-emerald { color: #34d399; }
+    .role-amber { color: #fbbf24; }
+
+    .callout-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 500px) {
+      .callout-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .callout-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.35;
+    }
+
+    .callout-bullet {
+      font-family: var(--font-mono);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .url-bar {
+      background: #05080d;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .url-text {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold-bright);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    .launch-action-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+
+    .launch-action-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .launch-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-launch-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #022c22;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-launch-gold {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 100%);
+      color: #1c1302;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    /* ========================================================================
+       SYNERGY / COMBAT MULTIPLIER FOOTER BAR
+       ======================================================================== */
+    .synergy-bar {
+      background: linear-gradient(135deg, #101722 0%, #182116 50%, #101722 100%);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .synergy-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .synergy-desc {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      max-width: 860px;
+      margin: 0 auto 10px;
+    }
+
+    .synergy-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .s-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #e2e8f0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #141c28;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TOP COMMAND HEADER -->
+    <header class="command-header">
+      <div class="header-kicker">
+        <span class="pulse-dot"></span>
+        <span>SPECIAL FORCES TWO-APP TACTICAL SUITE • AIR-GAPPED READY</span>
+      </div>
+      <h1 class="main-title">VANGUARD FORWARD CERTAINTY — COMMAND &amp; ADVANCE WARNING PORTAL</h1>
+      <p class="main-sub">
+        Select either ruggedized field console below to launch directly into live operations. Built for zero-server, offline-capable Special Forces command, terrain dominance, and deep-area survival.
+      </p>
+    </header>
+
+    <!-- TWO SIDE-BY-SIDE INTERACTIVE DEVICE LAUNCH CARDS -->
+    <main class="devices-grid">
+
+      <!-- ==================================================================
+           CARD 1: VANGUARD FORWARD CERTAINTY — KM 5D DOCTRINE
+           ================================================================== -->
+      <article class="launch-card app-one" data-launch-url="https://dbop4093-svg.github.io/cofwd/" role="button" tabindex="0" aria-label="Launch Vanguard Forward Certainty KM 5D Doctrine">
+        <div>
+          <div class="card-badge-row">
+            <span class="app-num-tag tag-app1">CONSOLE 01 • OFFENSIVE C2 &amp; RECON</span>
+            <span class="live-link-pill">TAP DEVICE OR BUTTON TO LAUNCH ↗</span>
+          </div>
+
+          <!-- CUSTOM INLINE SVG: RUGGEDIZED MILITARY SMARTPHONE 1 (KM 5D RADAR & TERRAIN HUD) -->
+          <div class="device-visual-stage">
+            <svg class="device-svg" viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vanguard Forward Certainty Rugged Tactical Device">
+              <defs>
+                <linearGradient id="armorOlive1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3f4f38" />
+                  <stop offset="50%" stop-color="#283323" />
+                  <stop offset="100%" stop-color="#171f14" />
+                </linearGradient>
+                <linearGradient id="screenGrad1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#071318" />
+                  <stop offset="100%" stop-color="#04090d" />
+                </linearGradient>
+                <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+                  <stop offset="70%" stop-color="#10b981" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Rugged Corner Bumpers & Chassis -->
+              <rect x="74" y="8" width="212" height="254" rx="28" fill="#121714" stroke="#4d5e45" stroke-width="2.5" />
+              <rect x="80" y="14" width="200" height="242" rx="23" fill="url(#armorOlive1)" stroke="#232c1f" stroke-width="1.5" />
+              <!-- Side Tactile Grip Notches -->
+              <rect x="71" y="54" width="4" height="26" rx="2" fill="#d4af37" opacity="0.7" />
+              <rect x="71" y="90" width="4" height="26" rx="2" fill="#5b6e52" />
+              <rect x="285" y="64" width="4" height="34" rx="2" fill="#5b6e52" />
+
+              <!-- Inner Bezel & Screen -->
+              <rect x="91" y="25" width="178" height="214" rx="14" fill="#04070a" stroke="#1e293b" stroke-width="1.5" />
+              <rect x="94" y="28" width="172" height="208" rx="12" fill="url(#screenGrad1)" />
+
+              <!-- Speaker Slot & Front Sensor -->
+              <rect x="160" y="17" width="40" height="4" rx="2" fill="#0d120f" />
+              <circle cx="148" cy="19" r="2.2" fill="#10b981" />
+
+              <!-- HUD Header inside Screen -->
+              <rect x="98" y="33" width="164" height="22" rx="5" fill="#0d2226" stroke="#10b981" stroke-width="0.8" />
+              <text x="104" y="43" fill="#6ee7b7" font-family="monospace" font-size="7.5" font-weight="bold">VANGUARD FORWARD CERTAINTY</text>
+              <text x="104" y="51" fill="#d4af37" font-family="monospace" font-size="6.2">KM 5D DOCTRINE • 3-TIER C2</text>
+
+              <!-- Topographic Radar & Crosshair Box -->
+              <rect x="98" y="59" width="164" height="84" rx="6" fill="#051014" stroke="#1e3a3a" stroke-width="1" />
+              <circle cx="180" cy="101" r="36" fill="url(#radarGlow)" stroke="#10b981" stroke-width="0.8" stroke-dasharray="3 2" />
+              <circle cx="180" cy="101" r="22" fill="none" stroke="#10b981" stroke-width="0.7" opacity="0.7" />
+              <circle cx="180" cy="101" r="9" fill="none" stroke="#d4af37" stroke-width="0.9" />
+              <!-- Topographic Contour Curves -->
+              <path d="M104 82 Q140 68 176 80 T254 74" fill="none" stroke="#2dd4bf" stroke-width="0.7" opacity="0.45" />
+              <path d="M104 118 Q148 132 186 116 T254 125" fill="none" stroke="#2dd4bf" stroke-width="0.7" opacity="0.45" />
+              <!-- Radar Crosshairs & Targets -->
+              <line x1="180" y1="62" x2="180" y2="140" stroke="#10b981" stroke-width="0.7" opacity="0.6" />
+              <line x1="102" y1="101" x2="258" y2="101" stroke="#10b981" stroke-width="0.7" opacity="0.6" />
+              <circle cx="198" cy="87" r="2.8" fill="#ef4444" />
+              <circle cx="163" cy="112" r="2.5" fill="#d4af37" />
+              <text x="103" y="138" fill="#67e8f9" font-family="monospace" font-size="6">GRID 27.3389N 88.6065E</text>
+
+              <!-- 5D Module Pills inside Screen -->
+              <rect x="98" y="147" width="80" height="18" rx="4" fill="#0f2922" stroke="#10b981" stroke-width="0.7" />
+              <text x="103" y="158" fill="#a7f3d0" font-family="monospace" font-size="6.5" font-weight="bold">1. OFFICERS &amp; QRT</text>
+
+              <rect x="182" y="147" width="80" height="18" rx="4" fill="#0f2922" stroke="#10b981" stroke-width="0.7" />
+              <text x="187" y="158" fill="#a7f3d0" font-family="monospace" font-size="6.5" font-weight="bold">2. 5D TERRAIN SCAN</text>
+
+              <rect x="98" y="169" width="80" height="18" rx="4" fill="#132238" stroke="#38bdf8" stroke-width="0.7" />
+              <text x="103" y="180" fill="#bae6fd" font-family="monospace" font-size="6.5" font-weight="bold">3. S&amp;R CLEARANCE</text>
+
+              <rect x="182" y="169" width="80" height="18" rx="4" fill="#271d12" stroke="#d4af37" stroke-width="0.7" />
+              <text x="187" y="180" fill="#fde68a" font-family="monospace" font-size="6.5" font-weight="bold">4. BOS CONCEALMENT</text>
+
+              <!-- Bottom Action Bar inside Screen -->
+              <rect x="98" y="192" width="164" height="20" rx="5" fill="#10b981" />
+              <text x="180" y="205" text-anchor="middle" fill="#022c22" font-family="monospace" font-size="7.3" font-weight="bold">PUSH GAPS TO S&amp;R TEAMS →</text>
+
+              <!-- Hardware Home Key -->
+              <rect x="162" y="243" width="36" height="7" rx="3.5" fill="#111613" stroke="#5b6e52" stroke-width="1" />
+            </svg>
+          </div>
+
+          <h2 class="card-app-title">1. VANGUARD FORWARD CERTAINTY — KM 5D DOCTRINE</h2>
+          <div class="card-app-role role-emerald">Offensive Command, Terrain Recon &amp; S&amp;R Tasking Console</div>
+
+          <ul class="callout-list">
+            <li class="callout-item"><span class="callout-bullet" style="color:#34d399;">01</span><span>Direct 6 Officers, QRT Alpha/Bravo &amp; 3-Tier C2 Nodes</span></li>
+            <li class="callout-item"><span class="callout-bullet" style="color:#34d399;">02</span><span>Live Photo/Video Terrain Scan &amp; Grid SALUTE Fusion</span></li>
+            <li class="callout-item"><span class="callout-bullet" style="color:#34d399;">03</span><span>Enemy BOS Concealment &amp; Safe SF Entry Pathways</span></li>
+            <li class="callout-item"><span class="callout-bullet" style="color:#34d399;">04</span><span>S&amp;R GO/HOLD/NO-GO Verdicts &amp; Deception Checks</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="url-bar">
+            <span class="url-text">https://dbop4093-svg.github.io/cofwd/</span>
+            <button type="button" class="copy-btn" data-copy-url="https://dbop4093-svg.github.io/cofwd/">COPY URL</button>
+          </div>
+          <a href="https://dbop4093-svg.github.io/cofwd/" target="_blank" rel="noopener noreferrer" class="launch-action-btn btn-launch-emerald" data-no-card-bubble="true">
+            <span>OPEN VANGUARD COMMAND CONSOLE</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           CARD 2: EMERGENCY FORWARD AREA ADVANCE WARNING
+           ================================================================== -->
+      <article class="launch-card app-two" data-launch-url="https://dbop4093-svg.github.io/coadvwarn/" role="button" tabindex="0" aria-label="Launch Emergency Forward Area Advance Warning">
+        <div>
+          <div class="card-badge-row">
+            <span class="app-num-tag tag-app2">CONSOLE 02 • FORCE PROTECTION SHIELD</span>
+            <span class="live-link-pill">TAP DEVICE OR BUTTON TO LAUNCH ↗</span>
+          </div>
+
+          <!-- CUSTOM INLINE SVG: RUGGEDIZED MILITARY SMARTPHONE 2 (EARLY WARNING SHIELD & 6 TABS) -->
+          <div class="device-visual-stage">
+            <svg class="device-svg" viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emergency Forward Area Advance Warning Rugged Tactical Device">
+              <defs>
+                <linearGradient id="armorOlive2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3f4f38" />
+                  <stop offset="50%" stop-color="#283323" />
+                  <stop offset="100%" stop-color="#171f14" />
+                </linearGradient>
+                <linearGradient id="screenGrad2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#160c12" />
+                  <stop offset="100%" stop-color="#070a10" />
+                </linearGradient>
+              </defs>
+
+              <!-- Rugged Corner Bumpers & Chassis -->
+              <rect x="74" y="8" width="212" height="254" rx="28" fill="#121714" stroke="#d4af37" stroke-width="2" stroke-opacity="0.65" />
+              <rect x="80" y="14" width="200" height="242" rx="23" fill="url(#armorOlive2)" stroke="#232c1f" stroke-width="1.5" />
+              <!-- Side Tactile Grip Notches -->
+              <rect x="71" y="54" width="4" height="26" rx="2" fill="#ef4444" opacity="0.85" />
+              <rect x="71" y="90" width="4" height="26" rx="2" fill="#5b6e52" />
+              <rect x="285" y="64" width="4" height="34" rx="2" fill="#d4af37" opacity="0.75" />
+
+              <!-- Inner Bezel & Screen -->
+              <rect x="91" y="25" width="178" height="214" rx="14" fill="#04070a" stroke="#1e293b" stroke-width="1.5" />
+              <rect x="94" y="28" width="172" height="208" rx="12" fill="url(#screenGrad2)" />
+
+              <!-- Speaker Slot & Front Alert LED -->
+              <rect x="160" y="17" width="40" height="4" rx="2" fill="#0d120f" />
+              <circle cx="148" cy="19" r="2.2" fill="#ef4444" />
+
+              <!-- HUD Header with Early Warning Shield Emblem -->
+              <rect x="98" y="33" width="164" height="24" rx="5" fill="#2a1116" stroke="#ef4444" stroke-width="0.9" />
+              <!-- Shield Emblem -->
+              <path d="M108 37 L115 39.5 V45 C115 49.5 111.8 52.5 108 54 C104.2 52.5 101 49.5 101 45 V39.5 Z" fill="#d4af37" stroke="#fef08a" stroke-width="0.6" />
+              <text x="108" y="47.5" text-anchor="middle" fill="#1c1302" font-family="monospace" font-size="7" font-weight="bold">!</text>
+              <text x="120" y="43" fill="#fecaca" font-family="monospace" font-size="7.1" font-weight="bold">EMERGENCY ADVANCE WARNING</text>
+              <text x="120" y="51" fill="#fde68a" font-family="monospace" font-size="6">5D / REVERSE 5D • BOS SHIELD</text>
+
+              <!-- 6 Emergency Scenario Tab Bars inside Screen -->
+              <rect x="98" y="61" width="164" height="16" rx="4" fill="#291d0e" stroke="#f59e0b" stroke-width="0.75" />
+              <text x="104" y="71.5" fill="#fcd34d" font-family="monospace" font-size="6.7" font-weight="bold">1. ISOLATION &amp; EGRESS WATCHDOG</text>
+
+              <rect x="98" y="80" width="164" height="16" rx="4" fill="#1e1633" stroke="#8b5cf6" stroke-width="0.75" />
+              <text x="104" y="90.5" fill="#ddd6fe" font-family="monospace" font-size="6.7" font-weight="bold">2. SIGNATURE COMPROMISE (EMCON)</text>
+
+              <rect x="98" y="99" width="164" height="16" rx="4" fill="#0d2630" stroke="#06b6d4" stroke-width="0.75" />
+              <text x="104" y="109.5" fill="#a5f3fc" font-family="monospace" font-size="6.7" font-weight="bold">3. COUNTER-MOBILITY TRAPS / IED</text>
+
+              <rect x="98" y="118" width="164" height="16" rx="4" fill="#331116" stroke="#ef4444" stroke-width="0.85" />
+              <text x="104" y="128.5" fill="#fecaca" font-family="monospace" font-size="6.7" font-weight="bold">4. SUDDEN CONTACT / AMBUSH IAD</text>
+
+              <rect x="98" y="137" width="164" height="16" rx="4" fill="#0d2b22" stroke="#10b981" stroke-width="0.75" />
+              <text x="104" y="147.5" fill="#a7f3d0" font-family="monospace" font-size="6.7" font-weight="bold">5. DELAYED EXTRACTION / CASEVAC</text>
+
+              <rect x="98" y="156" width="164" height="16" rx="4" fill="#31101d" stroke="#f43f5e" stroke-width="0.75" />
+              <text x="104" y="166.5" fill="#fecdd3" font-family="monospace" font-size="6.7" font-weight="bold">6. COMMAND / COMMS BREAKDOWN</text>
+
+              <!-- Live Telemetry & Flash Alert Strip inside Screen -->
+              <rect x="98" y="176" width="164" height="14" rx="3.5" fill="#090d16" stroke="#334155" stroke-width="0.7" />
+              <text x="104" y="185.5" fill="#fbbf24" font-family="monospace" font-size="6.2" font-weight="bold">WATCHDOG: 29:45 | PACER: ARMED</text>
+
+              <rect x="98" y="193" width="164" height="19" rx="5" fill="#d4af37" />
+              <text x="180" y="205.5" text-anchor="middle" fill="#1c1302" font-family="monospace" font-size="7.2" font-weight="bold">ACTIVATE ADVANCE WARNING SHIELD →</text>
+
+              <!-- Hardware Home Key -->
+              <rect x="162" y="243" width="36" height="7" rx="3.5" fill="#111613" stroke="#d4af37" stroke-width="0.9" />
+            </svg>
+          </div>
+
+          <h2 class="card-app-title">2. EMERGENCY FORWARD AREA ADVANCE WARNING</h2>
+          <div class="card-app-role role-amber">6-Hazard Early Warning, Survival Runway &amp; Counter-Ambush Shield</div>
+
+          <ul class="callout-list">
+            <li class="callout-item"><span class="callout-bullet" style="color:#fbbf24;">01</span><span><strong>Isolation &amp; Signature Compromise:</strong> Egress ERP &amp; EMCON</span></li>
+            <li class="callout-item"><span class="callout-bullet" style="color:#fbbf24;">02</span><span><strong>Counter-Mobility &amp; Ambush:</strong> IED Bypass &amp; Near/Far IAD</span></li>
+            <li class="callout-item"><span class="callout-bullet" style="color:#fbbf24;">03</span><span><strong>Delayed CASEVAC:</strong> Water/Ammo Runway &amp; 9-Line SMS</span></li>
+            <li class="callout-item"><span class="callout-bullet" style="color:#fbbf24;">04</span><span><strong>Comms Breakdown:</strong> PACER Matrix &amp; Anti-Spoof Auth</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="url-bar">
+            <span class="url-text">https://dbop4093-svg.github.io/coadvwarn/</span>
+            <button type="button" class="copy-btn" data-copy-url="https://dbop4093-svg.github.io/coadvwarn/">COPY URL</button>
+          </div>
+          <a href="https://dbop4093-svg.github.io/coadvwarn/" target="_blank" rel="noopener noreferrer" class="launch-action-btn btn-launch-gold" data-no-card-bubble="true">
+            <span>OPEN ADVANCE WARNING CONSOLE</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- COMBINED COMBAT MULTIPLIER BANNER -->
+    <footer class="synergy-bar">
+      <div class="synergy-title">THE COMBAT MULTIPLIER: COMMAND THE TERRAIN • PROTECT THE TEAM</div>
+      <p class="synergy-desc">
+        Console 01 drives coordinated reconnaissance, terrain mastery, and decisive offensive action. Console 02 provides an always-on early warning shield against the six deadliest threats behind enemy lines.
+      </p>
+      <div class="synergy-pills">
+        <span class="s-pill">100% AIR-GAPPED OFFLINE CAPABLE</span>
+        <span class="s-pill">ZERO EXTERNAL SERVERS REQUIRED</span>
+        <span class="s-pill">KM 5D + REVERSE 5D + BOS INTEGRATED</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="portalToast" role="status">URL COPIED TO CLIPBOARD</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const toast = document.getElementById('portalToast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function copyUrl(url) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('COPIED: ' + url);
+        } catch (err) {
+          showToast('URL READY: ' + url);
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      // Copy URL buttons (prevent card launch when clicking Copy)
+      document.querySelectorAll('[data-copy-url]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          copyUrl(btn.dataset.copyUrl);
+        });
+      });
+
+      // Whole-card launch triggers (opens target GitHub Pages app in a new tab)
+      document.querySelectorAll('.launch-card[data-launch-url]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-no-card-bubble]') || e.target.closest('[data-copy-url]')) {
+            return;
+          }
+          window.open(card.dataset.launchUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.open(card.dataset.launchUrl, '_blank', 'noopener,noreferrer');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
